@@ -1,51 +1,95 @@
-import type { DecorationDef, ShopCategory, ShopItem } from '@/shared/domain/types';
+import type { DecorationDef, DecorationSlot } from '../domain/types';
 
-/** ДЕМО-ДАННЫЕ. Не финальный контент: реальные украшения, товары и цены определит
- *  административная панель и экономическая модель. */
+const TREE_X = 0.25;
+const TREE_TOP = 0.499;
+const TREE_H = 0.34 * (300 / 200);
 
-export const DEMO_DECORATIONS: readonly DecorationDef[] = [
-  { id: 'garland_wall', title: 'Гирлянда на стене', description: 'Хвойная гирлянда с бантами', assetId: 'deco.garland_wall',
-    slot: { x: 0.04, y: 0.03, w: 0.92, aspect: 920 / 120, zIndex: 2 }, accent: '#2f8a52' },
-  { id: 'wreath_window', title: 'Венок на окне', description: 'Рождественский венок', assetId: 'deco.wreath_window',
-    slot: { x: 0.107, y: 0.13, w: 0.17, aspect: 1, zIndex: 3 }, accent: '#4fb374' },
-  { id: 'fireplace_fire', title: 'Огонь в камине', description: 'Тёплый огонь в очаге', assetId: 'deco.fireplace_fire',
-    slot: { x: 0.742, y: 0.475, w: 0.142, aspect: 85 / 120, zIndex: 3 }, accent: '#f57c2a' },
-  { id: 'stocking_fireplace', title: 'Носок у камина', description: 'Новогодний носок для подарков', assetId: 'deco.stocking_fireplace',
-    slot: { x: 0.72, y: 0.262, w: 0.1, aspect: 0.6, zIndex: 4 }, accent: '#d1323f' },
-  { id: 'candles_table', title: 'Свечи на столике', description: 'Три свечи с хвоей', assetId: 'deco.candles_table',
-    slot: { x: 0.1, y: 0.7125, w: 0.117, aspect: 1, zIndex: 4 }, accent: '#f4f7f2' },
-  { id: 'tree_lights', title: 'Огни на ёлке', description: 'Разноцветная гирлянда', assetId: 'deco.tree_lights',
-    slot: { x: 0.25, y: 0.499, w: 0.34, aspect: 200 / 300, zIndex: 11 }, accent: '#5fb3ff' },
-  { id: 'tree_balls_red', title: 'Красные шары', description: 'Шесть красных шаров', assetId: 'deco.tree_balls_red',
-    slot: { x: 0.25, y: 0.499, w: 0.34, aspect: 200 / 300, zIndex: 12 }, accent: '#d1323f' },
-  { id: 'tree_balls_gold', title: 'Золотые шары', description: 'Девять золотых шаров', assetId: 'deco.tree_balls_gold',
-    slot: { x: 0.25, y: 0.499, w: 0.34, aspect: 200 / 300, zIndex: 12 }, accent: '#f5b83d' },
-  { id: 'tree_star', title: 'Звезда на ёлке', description: 'Звезда на верхушке', assetId: 'deco.tree_star',
-    slot: { x: 0.25, y: 0.499, w: 0.34, aspect: 200 / 300, zIndex: 13 }, accent: '#f5b83d' },
-  { id: 'gifts_under_tree', title: 'Подарки под ёлкой', description: 'Четыре коробки с бантами', assetId: 'deco.gifts_under_tree',
-    slot: { x: 0.15, y: 0.78, w: 0.5, aspect: 3, zIndex: 14 }, accent: '#f5b83d' },
-];
+/** Слот игрушки на ёлке в долях сцены: x/y — левый верхний угол, w — доля ширины. */
+function onTree(x: number, y: number, w: number, aspect: number, zIndex: number): DecorationSlot {
+  return { x: TREE_X + x, y: TREE_TOP + y, w, aspect, zIndex };
+}
 
-export const DEMO_SHOP_CATEGORIES: readonly ShopCategory[] = [
-  { id: 'food', title: 'Еда' },
-  { id: 'drinks', title: 'Напитки' },
-  { id: 'combo', title: 'Комбо' },
-  { id: 'merch', title: 'Мерч' },
-  { id: 'special', title: 'Подарки' },
-];
-
-export const DEMO_SHOP_ITEMS: readonly ShopItem[] = [
-  { id: 'demo-shawarma', categoryId: 'food', title: 'Праздничная шаурма', priceCoins: 120, stockLeft: 24, assetId: 'shop.shawarma',
-    description: 'Демо-позиция. Реальный ассортимент появится после расчёта экономики.',
-    terms: 'Получить в заведении по коду заказа.' },
-  { id: 'demo-drink', categoryId: 'drinks', title: 'Новогодний напиток', priceCoins: 80, stockLeft: 40, assetId: 'shop.drink',
-    description: 'Демо-позиция для проверки карточки товара.', terms: 'Получить в заведении по коду заказа.' },
-  { id: 'demo-chocolate', categoryId: 'drinks', title: 'Горячий шоколад', priceCoins: 90, stockLeft: 3, assetId: 'shop.drink',
-    description: 'Демо-позиция с малым остатком.', terms: 'Получить в заведении по коду заказа.' },
-  { id: 'demo-combo', categoryId: 'combo', title: 'Комбо «Горилла»', priceCoins: 200, stockLeft: 12, assetId: 'shop.combo',
-    description: 'Демо-комбо: основное блюдо и напиток.', terms: 'Получить в заведении по коду заказа.' },
-  { id: 'demo-mug', categoryId: 'merch', title: 'Фирменная кружка', priceCoins: 350, stockLeft: 8, assetId: 'shop.mug',
-    description: 'Демо-позиция мерча.', terms: 'Выдаётся в заведении, пока есть в наличии.' },
-  { id: 'demo-gift', categoryId: 'special', title: 'Подарочный набор', priceCoins: 600, stockLeft: 2, assetId: 'shop.gift',
-    description: 'Демо-позиция главного приза.', terms: 'Количество ограничено. Выдача в заведении.' },
+/** Модульный набор: каждое украшение — отдельный объект со своим слотом.
+ *  Включается после награды (`reward_code` на сервере). Временный демо-ассортимент. */
+export const DEMO_DECORATIONS: DecorationDef[] = [
+  {
+    id: 'balloons_red',
+    title: 'Красные шары',
+    description: 'Классические красные шары для ёлки.',
+    assetId: 'room.deco.balloons_red',
+    slot: onTree(0.055, 0.17, 0.18, 1, 12),
+    accent: '#d1323f',
+  },
+  {
+    id: 'balloons_gold',
+    title: 'Золотые шары',
+    description: 'Тёплое золото на ветках.',
+    assetId: 'room.deco.balloons_gold',
+    slot: onTree(0.755, 0.2, 0.18, 1, 12),
+    accent: '#f5b83d',
+  },
+  {
+    id: 'tree_lights',
+    title: 'Гирлянда на ёлке',
+    description: 'Огоньки по всей ёлке: сразу становится уютно.',
+    assetId: 'room.deco.tree_lights',
+    slot: onTree(0.02, 0.09, 0.9, 200 / 300, 13),
+    accent: '#ffe58a',
+  },
+  {
+    id: 'tree_star',
+    title: 'Звезда',
+    description: 'Верхушка-звезда завершает ёлку.',
+    assetId: 'room.deco.tree_star',
+    slot: onTree(0.245, -0.02, 0.28, 1, 14),
+    accent: '#f5b83d',
+  },
+  {
+    id: 'gifts_under_tree',
+    title: 'Подарки под ёлкой',
+    description: 'Коробки под ёлкой — уже почти праздник.',
+    assetId: 'room.deco.gifts_under_tree',
+    slot: { x: TREE_X - 0.03, y: TREE_TOP + TREE_H - 0.045, w: 0.44, aspect: 200 / 110, zIndex: 16 },
+    accent: '#d1323f',
+  },
+  {
+    id: 'garland_wall',
+    title: 'Гирлянда на стене',
+    description: 'Гирлянда через всю стену.',
+    assetId: 'room.deco.garland_wall',
+    slot: { x: 0, y: 0.03, w: 1, aspect: 600 / 130, zIndex: 6 },
+    accent: '#3e9b5f',
+  },
+  {
+    id: 'wreath_window',
+    title: 'Венок на окне',
+    description: 'Венок висит на окне справа.',
+    assetId: 'room.deco.wreath_window',
+    slot: { x: 0.66, y: 0.16, w: 0.22, aspect: 1, zIndex: 7 },
+    accent: '#3e9b5f',
+  },
+  {
+    id: 'fireplace_fire',
+    title: 'Огонь в камине',
+    description: 'Камин зажжён, комната светлеет.',
+    assetId: 'room.deco.fireplace_fire',
+    slot: { x: 0.045, y: 0.62, w: 0.34, aspect: 200 / 170, zIndex: 8 },
+    accent: '#ff8a3d',
+  },
+  {
+    id: 'stocking_fireplace',
+    title: 'Носок у камина',
+    description: 'Новогодний носок ждёт подарка.',
+    assetId: 'room.deco.stocking_fireplace',
+    slot: { x: 0.06, y: 0.55, w: 0.15, aspect: 100 / 150, zIndex: 9 },
+    accent: '#d1323f',
+  },
+  {
+    id: 'candles_table',
+    title: 'Свечи на столе',
+    description: 'Тёплый свет на столе.',
+    assetId: 'room.deco.candles_table',
+    slot: { x: 0.69, y: 0.66, w: 0.16, aspect: 100 / 150, zIndex: 9 },
+    accent: '#f5b83d',
+  },
 ];

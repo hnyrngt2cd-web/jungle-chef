@@ -28,7 +28,10 @@ const FILES = {
 export type AssetId = keyof typeof FILES;
 
 export function assetUrl(id: AssetId): string {
-  return `${env.assetsBaseUrl}/assets/${FILES[id]}`;
+  // assetsBaseUrl по умолчанию '/assets', поэтому путь берём как есть: иначе получается /assets/assets/…
+  const base = env.assetsBaseUrl.replace(/\/+$/, '');
+  const dir = base === '' || base.endsWith('/assets') ? base : `${base}/assets`;
+  return `${dir}/${FILES[id]}`;
 }
 
 export const isAssetId = (id: string): id is AssetId => id in FILES;

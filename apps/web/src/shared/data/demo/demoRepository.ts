@@ -51,6 +51,36 @@ export function createDemoRepository(): GameRepository & DemoControls {
       state = { ...state, coins: state.coins + reward, daily: { ...state.daily, claimedToday: true } };
       return { snapshot: snap(), reward };
     },
+    async createOrder(itemId) {
+      await latency();
+      // Демо: списание монет и остатка только для показа экранов. Настоящие правила — на сервере.
+      const item = state.shopItems.find((i) => i.id === itemId);
+      if (!item) throw new Error('Товар не найден');
+      if (!item.stockLeft) throw new Error('Товар закончился');
+      if (state.coins < item.priceCoins) throw new Error('Не хватает монет');
+      const claimCode = `DEMO-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
+      state = {
+        ...state,
+        coins: state.coins - item.priceCoins,
+        shopItems: state.shopItems.map((i) =>
+          i.id === itemId ? { ...i, stockLeft: i.stockLeft - 1 } : i,
+        ),
+        orders: [
+          {
+            id: claimCode,
+            itemId: item.id,
+            title: item.title,
+            claimCode,
+            priceCoins: item.priceCoins,
+            status: 'new',
+            createdAt: Date.now(),
+          },
+          ...state.orders,
+        ],
+        stats: { ...state.stats, ordersCount: state.stats.ordersCount + 1 },
+      };
+      return { snapshot: snap(), claimCode };
+    },
     async toggleDecoration(id) {
       const owned = new Set(state.ownedDecorationIds);
       if (owned.has(id)) owned.delete(id);

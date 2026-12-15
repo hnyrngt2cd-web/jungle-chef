@@ -42,6 +42,17 @@ export function createSupabaseRepository(): SupabaseRepository {
       return { snapshot, reward: Number(result?.reward ?? 0) };
     },
 
+    async createOrder(itemId) {
+      const token = requireToken();
+      // Монеты, остаток склада и код получения считает create_order — на клиенте правил нет.
+      const result = await rpc<{ claimCode?: string }>(RPC.createOrder, {
+        p_token: token,
+        p_item_code: itemId,
+      });
+      const snapshot = await this.loadSnapshot();
+      return { snapshot, claimCode: String(result?.claimCode ?? '') };
+    },
+
     async signOut() {
       const token = readSession()?.token;
       writeSession(null);
@@ -56,7 +67,7 @@ export function createSupabaseRepository(): SupabaseRepository {
   };
 }
 
-/** Формат кода: 8 символов, алфавит без похожих букв, вид XXXX-XXXX. */
+/** Формат кода: 8 символов, алфавит без похожих букв, вид XXXX-XXXX (generate_access_code). */
 export const CODE_MASK = 'XXXX-XXXX';
 
 /** Приводит ввод к виду XXXX-XXXX: без дефисов, верхний регистр, дефис после 4-го. */
@@ -136,8 +147,24 @@ interface ServerSnapshot {
     stockLeft?: number;
     assetId?: string;
   }[];
+  orders?: readonly {
+    id: string;
+    itemId?: string | null;
+    title?: string | null;
+    claimCode?: string;
+    priceCoins?: number | string;
+    status?: string;
+    createdAt?: string;
+  }[];
   stats?: { levelsCompleted?: number; bestStreak?: number; ordersCount?: number };
-  serverTime?: number;
+  serverTime?: number | string;
+}
+
+type OrderStatus = GameSnapshot['orders'][number]['status'];
+const ORDER_STATUSES: readonly OrderStatus[] = ['new', 'issued', 'cancelled'];
+
+function toOrderStatus(value: string | undefined): OrderStatus {
+  return ORDER_STATUSES.includes(value as OrderStatus) ? (value as OrderStatus) : 'new';
 }
 
 type PointStatus = GameSnapshot['map'][number]['status'];
@@ -193,11 +220,22 @@ function toSnapshot(data: ServerSnapshot): GameSnapshot {
       stockLeft: Number(i.stockLeft ?? 0),
       assetId: i.assetId ?? 'shop.gift',
     })),
+    orders: (data?.orders ?? []).map((o) => ({
+      id: o.id,
+      itemId: o.itemId ?? '',
+      title: o.title ?? '',
+      claimCode: o.claimCode ?? '',
+      priceCoins: Number(o.priceCoins ?? 0),
+      status: toOrderStatus(o.status),
+      createdAt: o.createdAt ? new Date(o.createdAt).getTime() : 0,
+    })),
     stats: {
       levelsCompleted: Number(stats.levelsCompleted ?? 0),
       bestStreak: Number(stats.bestStreak ?? 0),
       ordersCount: Number(stats.ordersCount ?? 0),
     },
+    // Иначе таймер энергии считался бы по часам устройства, а они врут на минуты.
+    serverTime: Number(data?.serverTime ?? Date.now()),
   };
 }
 

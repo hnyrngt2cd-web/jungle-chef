@@ -27,7 +27,9 @@ function initialState(): GameSnapshot {
     ownedDecorationIds: [],
     shopCategories: DEMO_SHOP_CATEGORIES,
     shopItems: DEMO_SHOP_ITEMS,
+    orders: [],
     stats: { levelsCompleted: 11, bestStreak: 3, ordersCount: 0 },
+    serverTime: Date.now(),
   };
 }
 

@@ -218,13 +218,14 @@ function EntryScreen({ onEnter }: { onEnter: () => void }) {
             id="access-code"
             className="entry__input"
             value={code}
-            onChange={(e) => setCode(e.target.value.toUpperCase())}
-            placeholder="JCXK-7F2M"
+            onChange={(e) => setCode(normalizeCode(e.target.value))}
+            placeholder={CODE_MASK}
             autoComplete="off"
             spellCheck={false}
+            inputMode="text"
             maxLength={9}
           />
-          <button className="btn btn--primary" onClick={submit} disabled={busy || code.length < 8}>
+          <button className="btn btn--primary" onClick={submit} disabled={busy || code.length < 9}>
             {busy ? 'Входим…' : 'Войти'}
           </button>
           <button className="btn" onClick={() => setMode('start')}>Я новый игрок</button>

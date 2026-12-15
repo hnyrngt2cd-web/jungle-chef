@@ -1,8 +1,10 @@
 import type { DecorationDef, DecorationSlot, ShopCategory, ShopItem } from '@/shared/domain/types';
 
 const TREE_X = 0.25;
-const TREE_TOP = 0.499;
-const TREE_H = 0.34 * (300 / 200);
+const TREE_TOP = 0.5;
+const TREE_W = 0.34;
+/** Высота ёлки в долях сцены: ассет 200×300 при ширине 0.34 → 0.34 * 1.5 */
+const TREE_H = TREE_W * (300 / 200);
 
 /** Слот игрушки на ёлке в долях сцены: x/y — левый верхний угол, w — доля ширины. */
 function onTree(x: number, y: number, w: number, aspect: number, zIndex: number): DecorationSlot {
@@ -49,7 +51,7 @@ export const DEMO_DECORATIONS: DecorationDef[] = [
     title: 'Подарки под ёлкой',
     description: 'Коробки под ёлкой — уже почти праздник.',
     assetId: 'room.deco.gifts_under_tree',
-    slot: { x: TREE_X - 0.03, y: TREE_TOP + TREE_H - 0.045, w: 0.44, aspect: 200 / 110, zIndex: 16 },
+    slot: { x: TREE_X - 0.03, y: TREE_TOP + TREE_H - 0.085, w: 0.44, aspect: 200 / 110, zIndex: 16 },
     accent: '#d1323f',
   },
   {
@@ -57,7 +59,7 @@ export const DEMO_DECORATIONS: DecorationDef[] = [
     title: 'Гирлянда на стене',
     description: 'Гирлянда через всю стену.',
     assetId: 'room.deco.garland_wall',
-    slot: { x: 0, y: 0.03, w: 1, aspect: 600 / 130, zIndex: 6 },
+    slot: { x: -0.02, y: 0.015, w: 1.04, aspect: 920 / 120, zIndex: 6 },
     accent: '#3e9b5f',
   },
   {
@@ -65,7 +67,7 @@ export const DEMO_DECORATIONS: DecorationDef[] = [
     title: 'Венок на окне',
     description: 'Венок висит на окне справа.',
     assetId: 'room.deco.wreath_window',
-    slot: { x: 0.66, y: 0.16, w: 0.22, aspect: 1, zIndex: 7 },
+    slot: { x: 0.055, y: 0.12, w: 0.2, aspect: 1, zIndex: 7 },
     accent: '#3e9b5f',
   },
   {
@@ -73,7 +75,7 @@ export const DEMO_DECORATIONS: DecorationDef[] = [
     title: 'Огонь в камине',
     description: 'Камин зажжён, комната светлеет.',
     assetId: 'room.deco.fireplace_fire',
-    slot: { x: 0.045, y: 0.62, w: 0.34, aspect: 200 / 170, zIndex: 8 },
+    slot: { x: 0.42, y: 0.585, w: 0.13, aspect: 85 / 120, zIndex: 8 },
     accent: '#ff8a3d',
   },
   {
@@ -81,7 +83,7 @@ export const DEMO_DECORATIONS: DecorationDef[] = [
     title: 'Носок у камина',
     description: 'Новогодний носок ждёт подарка.',
     assetId: 'room.deco.stocking_fireplace',
-    slot: { x: 0.06, y: 0.55, w: 0.15, aspect: 100 / 150, zIndex: 9 },
+    slot: { x: 0.505, y: 0.512, w: 0.105, aspect: 60 / 100, zIndex: 9 },
     accent: '#d1323f',
   },
   {
@@ -89,7 +91,7 @@ export const DEMO_DECORATIONS: DecorationDef[] = [
     title: 'Свечи на столе',
     description: 'Тёплый свет на столе.',
     assetId: 'room.deco.candles_table',
-    slot: { x: 0.69, y: 0.66, w: 0.16, aspect: 100 / 150, zIndex: 9 },
+    slot: { x: 0.085, y: 0.735, w: 0.115, aspect: 1, zIndex: 9 },
     accent: '#f5b83d',
   },
 ];

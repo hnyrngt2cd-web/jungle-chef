@@ -1,34 +1,36 @@
 import type { DecorationSlot } from '@/shared/domain/types';
 
 /** Геометрия сцены комнаты: базовый ассет room_empty.svg — 600×800.
- *  Слоты заданы в долях размеров сцены, поэтому одно место правды:
- *  украшения (demoCatalog) и RoomStage берут координаты отсюда и не расходятся. */
+ *  Слоты задаются в пикселях этой сцены и превращаются в доли через pxSlot():
+ *  одна единица длины на всю комнату, поэтому ширина и высота сцены не путаются. */
 
 export const STAGE_WIDTH = 600;
 export const STAGE_HEIGHT = 800;
 
-/** Ёлка: ассет 200×300, стоит на ковре по центру комнаты. */
-export const TREE_SLOT: DecorationSlot = {
-  x: 0.25,
-  y: 0.499,
-  w: 0.34,
-  aspect: 200 / 300,
-  zIndex: 10,
-};
+/** Слот из пикселей базовой сцены: x, y — левый верхний угол, w, h — размер ассета. */
+export function pxSlot(
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  zIndex: number,
+): DecorationSlot {
+  return {
+    x: x / STAGE_WIDTH,
+    y: y / STAGE_HEIGHT,
+    w: w / STAGE_WIDTH,
+    aspect: w / h,
+    zIndex,
+  };
+}
 
-/** Высота ёлки в долях сцены (для украшений, привязанных к её низу). */
-export const TREE_HEIGHT = TREE_SLOT.w / TREE_SLOT.aspect;
+/** Ёлка: ассет tree_empty.svg 200×300, стоит на ковре по центру. */
+export const TREE_SLOT: DecorationSlot = pxSlot(150, 400, 204, 306, 10);
 
-/** Горилла-маскот: правая часть комнаты, у камина. */
-export const GORILLA_SLOT: DecorationSlot = {
-  x: 0.62,
-  y: 0.7175,
-  w: 0.27,
-  aspect: 200 / 240,
-  zIndex: 20,
-};
+/** Горилла-маскот: ассет gorilla.svg 200×240, справа у камина. */
+export const GORILLA_SLOT: DecorationSlot = pxSlot(372, 574, 162, 194, 20);
 
-/** Слот поверх ассета ёлки: рисунок игрушки нарисован в тех же 200×300. */
+/** Слот украшения, нарисованного в системе координат ёлки (200×300): кладётся поверх неё один в один. */
 export function slotOnTree(zIndex: number): DecorationSlot {
   return { ...TREE_SLOT, zIndex };
 }

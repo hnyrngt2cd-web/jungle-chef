@@ -19,7 +19,7 @@ export const DEMO_DECORATIONS: DecorationDef[] = [
     title: 'Красные шары',
     description: 'Классические красные шары для ёлки.',
     assetId: 'room.deco.balloons_red',
-    slot: onTree(0.055, 0.17, 0.18, 1, 12),
+    slot: onTree(0, 0, TREE_W, (200 / 300), 12),
     accent: '#d1323f',
   },
   {
@@ -27,7 +27,7 @@ export const DEMO_DECORATIONS: DecorationDef[] = [
     title: 'Золотые шары',
     description: 'Тёплое золото на ветках.',
     assetId: 'room.deco.balloons_gold',
-    slot: onTree(0.755, 0.2, 0.18, 1, 12),
+    slot: onTree(0, 0, TREE_W, (200 / 300), 12),
     accent: '#f5b83d',
   },
   {
@@ -35,7 +35,7 @@ export const DEMO_DECORATIONS: DecorationDef[] = [
     title: 'Гирлянда на ёлке',
     description: 'Огоньки по всей ёлке: сразу становится уютно.',
     assetId: 'room.deco.tree_lights',
-    slot: onTree(0.02, 0.09, 0.9, 200 / 300, 13),
+    slot: onTree(0, 0, TREE_W, (200 / 300), 13),
     accent: '#ffe58a',
   },
   {
@@ -43,7 +43,7 @@ export const DEMO_DECORATIONS: DecorationDef[] = [
     title: 'Звезда',
     description: 'Верхушка-звезда завершает ёлку.',
     assetId: 'room.deco.tree_star',
-    slot: onTree(0.245, -0.02, 0.28, 1, 14),
+    slot: onTree(0.22, -0.055, 0.56, (200 / 300), 14),
     accent: '#f5b83d',
   },
   {
@@ -51,7 +51,7 @@ export const DEMO_DECORATIONS: DecorationDef[] = [
     title: 'Подарки под ёлкой',
     description: 'Коробки под ёлкой — уже почти праздник.',
     assetId: 'room.deco.gifts_under_tree',
-    slot: { x: TREE_X - 0.03, y: TREE_TOP + TREE_H - 0.085, w: 0.44, aspect: 200 / 110, zIndex: 16 },
+    slot: { x: TREE_X - 0.05, y: TREE_TOP + TREE_H - 0.115, w: 0.44, aspect: 300 / 100, zIndex: 16 },
     accent: '#d1323f',
   },
   {

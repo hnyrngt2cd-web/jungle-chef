@@ -1,9 +1,7 @@
 import { useState, type CSSProperties } from 'react';
 import type { DecorationDef, DecorationSlot } from '@/shared/domain/types';
+import { GORILLA_SLOT, TREE_SLOT } from '@/shared/assets/stageLayout';
 import { Asset } from '@/shared/ui/Asset';
-
-const TREE_SLOT: DecorationSlot = { x: 0.25, y: 0.499, w: 0.34, aspect: 200 / 300, zIndex: 10 };
-const GORILLA_SLOT: DecorationSlot = { x: 0.62, y: 0.7175, w: 0.27, aspect: 200 / 240, zIndex: 20 };
 
 function boxStyle(s: DecorationSlot): CSSProperties {
   return {

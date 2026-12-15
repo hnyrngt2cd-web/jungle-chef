@@ -1,4 +1,4 @@
-import type { DecorationDef, DecorationSlot, ShopCategory, ShopItem } from '../domain/types';
+import type { DecorationDef, DecorationSlot, ShopCategory, ShopItem } from '@/shared/domain/types';
 
 const TREE_X = 0.25;
 const TREE_TOP = 0.499;

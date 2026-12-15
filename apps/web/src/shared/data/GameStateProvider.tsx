@@ -10,7 +10,13 @@ import {
 } from 'react';
 import type { GameSnapshot } from '@/shared/domain/types';
 import { createRepository } from './createRepository';
-import { SessionMissingError, createPlayer, signInWithCode } from './supabase/supabaseRepository';
+import {
+  CODE_MASK,
+  SessionMissingError,
+  createPlayer,
+  normalizeCode,
+  signInWithCode,
+} from './supabase/supabaseRepository';
 import { readSession, errorText } from '@/shared/api/supabase';
 import type { DemoControls } from './repository';
 

@@ -1,0 +1,20 @@
+{
+  "name": "jungle-chef",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Jungle Chef: Christmas Rescue — браузерная 2D-игра с наградами заведения",
+  "workspaces": [
+    "apps/web",
+    "packages/game-core"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace @jungle-chef/web",
+    "build": "npm run build --workspace @jungle-chef/web",
+    "preview": "npm run preview --workspace @jungle-chef/web",
+    "typecheck": "tsc -b --pretty false",
+    "test": "npm run test --workspace @jungle-chef/game-core"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

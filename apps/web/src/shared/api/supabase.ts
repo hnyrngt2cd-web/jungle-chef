@@ -7,6 +7,18 @@ import { env } from '@/shared/config/env';
 const SESSION_KEY = 'jc.supabase.session';
 const CODE_KEY = 'jc.supabase.code';
 
+/** Имена серверных функций. Должны совпадать с db/migrations/0004_rpc_client.sql. */
+export const RPC = {
+  playerCreate: 'player_create',
+  sessionCreate: 'session_create',
+  sessionSignOut: 'session_sign_out',
+  getSnapshot: 'get_snapshot',
+  claimDaily: 'claim_daily',
+  createOrder: 'create_order',
+} as const;
+
+export type RpcName = (typeof RPC)[keyof typeof RPC];
+
 export interface StoredSession {
   token: string;
   publicId: string;
@@ -29,7 +41,7 @@ function headers(): Record<string, string> {
 }
 
 /** RPC-вызов (PostgREST /rest/v1/rpc/<fn>). Ошибки БД приходят как { message, code }. */
-export async function rpc<T>(fn: string, args: Record<string, unknown> = {}): Promise<T> {
+export async function rpc<T>(fn: RpcName, args: Record<string, unknown> = {}): Promise<T> {
   if (!env.supabaseUrl || !env.supabaseAnonKey) {
     throw new SupabaseError('Не заданы VITE_SUPABASE_URL и VITE_SUPABASE_ANON_KEY');
   }
@@ -46,7 +58,14 @@ export async function rpc<T>(fn: string, args: Record<string, unknown> = {}): Pr
   }
 
   const text = await res.text();
-  const data: unknown = text ? JSON.parse(text) : null;
+  let data: unknown = null;
+  if (text) {
+    try {
+      data = JSON.parse(text);
+    } catch {
+      data = text;
+    }
+  }
 
   if (!res.ok) {
     const err = data as { message?: string; code?: string; hint?: string } | null;

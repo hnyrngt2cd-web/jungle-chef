@@ -34,6 +34,37 @@ export function GiftIcon({ size = 28 }: { size?: number }) {
   );
 }
 
+/** Комната — домик. */
+export function HomeIcon({ size = 26 }: { size?: number }) {
+  return (
+    <svg {...svg(size)} aria-hidden="true">
+      <path d="M5 15l11-9 11 9" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M8 14v12h16V14" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M13 26v-7h6v7" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+/** Карта — сложенный лист с точкой. */
+export function MapIcon({ size = 26 }: { size?: number }) {
+  return (
+    <svg {...svg(size)} aria-hidden="true">
+      <path d="M4 8l8-3 8 3 8-3v19l-8 3-8-3-8 3z" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M12 5v19M20 8v19" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/** Профиль — горилла в рамке. */
+export function UserIcon({ size = 26 }: { size?: number }) {
+  return (
+    <svg {...svg(size)} aria-hidden="true">
+      <circle cx="16" cy="12" r="5.5" stroke="currentColor" strokeWidth="2.4" />
+      <path d="M6 27c0-5.5 4.5-9 10-9s10 3.5 10 9" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 export function CheckIcon({ size = 22 }: { size?: number }) {
   return (
     <svg {...svg(size)} aria-hidden="true">

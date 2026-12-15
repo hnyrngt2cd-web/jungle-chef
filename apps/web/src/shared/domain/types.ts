@@ -69,6 +69,21 @@ export interface ShopItem {
   assetId: string;
 }
 
+export type OrderStatus = 'new' | 'issued' | 'cancelled';
+
+/** Заказ из магазина: пришёл с сервера в снимке, клиент его не создаёт сам. */
+export interface Order {
+  id: string;
+  itemId: string;
+  title: string;
+  /** Код получения приза на кассе */
+  claimCode: string;
+  priceCoins: number;
+  status: OrderStatus;
+  /** Мс, серверное время */
+  createdAt: number;
+}
+
 export interface PlayerStats {
   levelsCompleted: number;
   bestStreak: number;
@@ -85,5 +100,8 @@ export interface GameSnapshot {
   ownedDecorationIds: readonly string[];
   shopCategories: readonly ShopCategory[];
   shopItems: readonly ShopItem[];
+  orders: readonly Order[];
   stats: PlayerStats;
+  /** Серверное время снимка: часы клиента для таймеров не используются. */
+  serverTime: number;
 }

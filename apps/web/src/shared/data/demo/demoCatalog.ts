@@ -1,4 +1,4 @@
-import type { DecorationDef, DecorationSlot } from '../domain/types';
+import type { DecorationDef, DecorationSlot, ShopCategory, ShopItem } from '../domain/types';
 
 const TREE_X = 0.25;
 const TREE_TOP = 0.499;
@@ -91,5 +91,67 @@ export const DEMO_DECORATIONS: DecorationDef[] = [
     assetId: 'room.deco.candles_table',
     slot: { x: 0.69, y: 0.66, w: 0.16, aspect: 100 / 150, zIndex: 9 },
     accent: '#f5b83d',
+  },
+];
+
+/** Категории магазина. Демо-ассортимент: реальные позиции и цены появятся после расчёта экономики. */
+export const DEMO_SHOP_CATEGORIES: ShopCategory[] = [
+  { id: 'food', title: 'Еда' },
+  { id: 'drinks', title: 'Напитки' },
+  { id: 'combo', title: 'Комбо' },
+  { id: 'merch', title: 'Сувениры' },
+  { id: 'special', title: 'Особое' },
+];
+
+export const DEMO_SHOP_ITEMS: ShopItem[] = [
+  {
+    id: 'shawarma',
+    categoryId: 'food',
+    title: 'Шаурма Jungle Chef',
+    description: 'Фирменная шаурма на кассе партнёра: выдаётся по коду из заказа.',
+    terms: 'Один код — одна шаурма. Действует в точках-партнёрах события.',
+    priceCoins: 900,
+    stockLeft: 24,
+    assetId: 'shop.shawarma',
+  },
+  {
+    id: 'mug',
+    categoryId: 'merch',
+    title: 'Кружка «Горилла»',
+    description: 'Керамическая кружка с маскотом. Забирается на кассе заведения.',
+    terms: 'Выдача в пределах события, пока есть наличие.',
+    priceCoins: 1200,
+    stockLeft: 12,
+    assetId: 'shop.mug',
+  },
+  {
+    id: 'drink',
+    categoryId: 'drinks',
+    title: 'Лимонад «Хвойный»',
+    description: 'Мандарин и хвоя — вкус новогодней кухни.',
+    terms: 'Один код — один напиток 0,5 л.',
+    priceCoins: 300,
+    stockLeft: 40,
+    assetId: 'shop.drink',
+  },
+  {
+    id: 'combo',
+    categoryId: 'combo',
+    title: 'Комбо «Ёлки-палки»',
+    description: 'Шаурма, лимонад и картошка одним кодом.',
+    terms: 'Комбо собирается на кассе партнёра, замены — на его усмотрение.',
+    priceCoins: 1500,
+    stockLeft: 18,
+    assetId: 'shop.combo',
+  },
+  {
+    id: 'gift',
+    categoryId: 'special',
+    title: 'Подарок-сюрприз',
+    description: 'Коробка с подарком из серии «Christmas Rescue».',
+    terms: 'Содержимое не выбирается. Выдача на кассе по коду.',
+    priceCoins: 2200,
+    stockLeft: 5,
+    assetId: 'shop.gift',
   },
 ];

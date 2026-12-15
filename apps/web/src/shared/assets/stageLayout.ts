@@ -24,8 +24,8 @@ export function pxSlot(
   };
 }
 
-/** Ёлка: ассет tree_empty.svg 200×300, стоит на ковре по центру. */
-export const TREE_SLOT: DecorationSlot = pxSlot(150, 400, 204, 306, 10);
+/** Ёлка: ассет tree_empty.svg 200×300, стоит на ковре, центр по оси ковра (x≈300). */
+export const TREE_SLOT: DecorationSlot = pxSlot(196, 400, 204, 306, 10);
 
 /** Горилла-маскот: ассет gorilla.svg 200×240, справа у камина. */
 export const GORILLA_SLOT: DecorationSlot = pxSlot(372, 574, 162, 194, 20);

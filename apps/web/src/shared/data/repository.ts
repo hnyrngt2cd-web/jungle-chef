@@ -6,6 +6,8 @@ import type { GameSnapshot } from '@/shared/domain/types';
 export interface GameRepository {
   loadSnapshot(): Promise<GameSnapshot>;
   claimDailyBonus(): Promise<{ snapshot: GameSnapshot; reward: number }>;
+  /** Покупка товара: монеты и остаток склада списывает сервер, клиент только просит */
+  createOrder(itemId: string): Promise<{ snapshot: GameSnapshot; claimCode: string }>;
 }
 
 /** Инструменты только для демо-режима (в серверной реализации отсутствуют). */

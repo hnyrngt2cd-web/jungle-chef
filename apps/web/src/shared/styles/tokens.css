@@ -1,0 +1,65 @@
+/* Дизайн-токены Jungle Chef. Все цвета, отступы и размеры берутся отсюда.
+   Палитра: чаща (фон), папоротник (успех/прогресс), клюква (акцент),
+   золото (награды), иней (текст). */
+:root {
+  color-scheme: dark;
+
+  /* Цвета */
+  --c-night: #0a1f19;
+  --c-thicket: #123d2f;
+  --c-thicket-2: #1a5240;
+  --c-fern: #3e9b5f;
+  --c-cranberry: #d1323f;
+  --c-cranberry-dark: #a52330;
+  --c-gold: #f5b83d;
+  --c-frost: #eef6f1;
+  --c-frost-dim: #a9c2b6;
+  --c-fur: #3a3340;
+
+  --c-bg: var(--c-night);
+  --c-surface: var(--c-thicket);
+  --c-surface-raised: var(--c-thicket-2);
+  --c-text: var(--c-frost);
+  --c-text-dim: var(--c-frost-dim);
+  --c-line: rgba(238, 246, 241, 0.14);
+  --c-focus: var(--c-gold);
+
+  /* Типографика (Rubik: кириллица + латиница) */
+  --font: 'Rubik', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: clamp(1.5rem, 1.1rem + 1.6vw, 2rem);
+  --lh-tight: 1.15;
+  --lh-body: 1.45;
+
+  /* Отступы (шаг 4px) */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+
+  /* Радиусы: разные уровни иерархии, не один на всё */
+  --r-sm: 10px;
+  --r-md: 18px;
+  --r-lg: 28px;
+  --r-pill: 999px;
+
+  /* Размеры интерфейса */
+  --tap-min: 48px; /* минимальная зона касания */
+  --tabbar-h: 64px;
+  --app-max-w: 520px;
+
+  /* Безопасные зоны (вырез, жестовая полоса iOS) */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+
+  /* Анимация */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 140ms;
+  --t-base: 260ms;
+}

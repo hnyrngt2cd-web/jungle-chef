@@ -1,0 +1,133 @@
+/* Каркас приложения: колонка до --app-max-w по центру.
+   На телефоне занимает весь экран, на компьютере — центральная колонка. */
+.shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--app-max-w);
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin-inline: auto;
+  background: var(--c-bg);
+}
+
+.shell__main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  padding: var(--sp-4) calc(var(--safe-right) + var(--sp-4))
+    calc(var(--tabbar-h) + var(--safe-bottom) + var(--sp-4)) calc(var(--safe-left) + var(--sp-4));
+}
+
+@media (min-width: 640px) {
+  body {
+    background:
+      radial-gradient(60rem 40rem at 50% -10%, var(--c-thicket-2), transparent 70%),
+      var(--c-night);
+  }
+  .shell {
+    box-shadow: 0 0 0 1px var(--c-line), 0 24px 80px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* Нижняя навигация */
+.tabbar {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: 100%;
+  max-width: var(--app-max-w);
+  padding: 0 var(--safe-right) var(--safe-bottom) var(--safe-left);
+  background: var(--c-thicket);
+  border-top: 1px solid var(--c-line);
+}
+
+.tabbar__link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: var(--tabbar-h);
+  font-size: 0.75rem;
+  text-decoration: none;
+  color: var(--c-text-dim);
+  transition: color var(--t-fast) var(--ease);
+}
+
+.tabbar__link svg {
+  width: 26px;
+  height: 26px;
+}
+
+.tabbar__link[aria-current='page'] {
+  color: var(--c-gold);
+  font-weight: 500;
+}
+
+/* Полноэкранный игровой экран (без нижней навигации) */
+.game-screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  max-width: var(--app-max-w);
+  margin-inline: auto;
+  background: var(--c-night);
+}
+
+.game-screen__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: calc(var(--safe-top) + var(--sp-2)) calc(var(--safe-right) + var(--sp-3)) var(--sp-2)
+    calc(var(--safe-left) + var(--sp-3));
+}
+
+.game-screen__title {
+  flex: 1;
+  text-align: center;
+  white-space: nowrap;
+  font-size: var(--fs-md);
+  font-weight: 500;
+}
+
+.game-host {
+  position: relative;
+  flex: 1;
+  min-height: 0; /* Phaser подстраивается под размер контейнера */
+  padding-bottom: var(--safe-bottom);
+}
+
+.game-host canvas {
+  touch-action: none;
+}
+
+.game-host__status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--sp-5);
+  text-align: center;
+  color: var(--c-text-dim);
+  pointer-events: none;
+}
+
+.game-screen__stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.game-screen__spacer {
+  width: 88px;
+}

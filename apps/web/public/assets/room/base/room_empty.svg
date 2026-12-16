@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+<defs>
+<pattern id="paper" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#1d5a45"/><path d="M20 0v40" stroke="#216650" stroke-width="12"/><circle cx="0" cy="20" r="3" fill="#2a7a5c"/><circle cx="40" cy="20" r="3" fill="#2a7a5c"/></pattern>
+<pattern id="bricks" width="40" height="24" patternUnits="userSpaceOnUse"><rect width="40" height="24" fill="#93503f"/><path d="M0 0h40M0 12h40M10 0v12M30 12v12" stroke="#6b372c" stroke-width="3" fill="none"/></pattern>
+<pattern id="planks" width="150" height="64" patternUnits="userSpaceOnUse"><rect width="150" height="64" fill="#7a4e33"/><path d="M0 1h150M0 33h150M60 1v32M110 33v31" stroke="#5f3a22" stroke-width="3" fill="none"/></pattern>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1d3a"/><stop offset="1" stop-color="#25587a"/></linearGradient>
+<linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".32"/><stop offset=".5" stop-color="#000" stop-opacity="0"/></linearGradient>
+<linearGradient id="hearth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1115"/><stop offset="1" stop-color="#0d0709"/></linearGradient>
+</defs>
+<g stroke-linejoin="round" stroke-linecap="round">
+<rect width="600" height="500" fill="url(#paper)"/>
+<rect width="600" height="500" fill="url(#shade)"/>
+<rect y="500" width="600" height="300" fill="url(#planks)"/>
+<rect y="494" width="600" height="20" fill="#efe6d6"/><rect y="514" width="600" height="6" fill="#000" opacity=".25"/>
+<!-- окно -->
+<rect x="48" y="68" width="134" height="174" rx="6" fill="url(#sky)"/>
+<circle cx="150" cy="104" r="14" fill="#fdf2c8"/><circle cx="156" cy="99" r="12" fill="#142e55"/>
+<g fill="#fff" opacity=".85"><circle cx="70" cy="92" r="1.8"/><circle cx="96" cy="120" r="1.5"/><circle cx="128" cy="84" r="1.6"/><circle cx="82" cy="150" r="1.4"/><circle cx="168" cy="140" r="1.6"/></g>
+<path d="M80 172l14 36h-28zM150 164l16 44h-32z" fill="#0f3b2d"/>
+<path d="M48 214Q90 194 118 208T182 204V242H48z" fill="#eaf3f5"/>
+<rect x="40" y="60" width="150" height="190" rx="10" fill="none" stroke="#efe6d6" stroke-width="12"/>
+<path d="M115 68V242M48 155H182" stroke="#efe6d6" stroke-width="7" fill="none"/>
+<rect x="28" y="248" width="174" height="14" rx="5" fill="#efe6d6" stroke="#bfb29b" stroke-width="2"/>
+<path d="M38 56H62Q58 150 64 250H38z" fill="#b3303b" stroke="#7d1f28" stroke-width="3"/>
+<path d="M192 56H168Q172 150 166 250H192z" fill="#b3303b" stroke="#7d1f28" stroke-width="3"/>
+<rect x="24" y="46" width="182" height="9" rx="4.5" fill="#f5b83d" stroke="#b8791a" stroke-width="2"/>
+<!-- камин -->
+<rect x="425" y="70" width="125" height="140" fill="url(#bricks)" stroke="#4b2a22" stroke-width="4"/>
+<rect x="420" y="229" width="135" height="271" fill="url(#bricks)" stroke="#4b2a22" stroke-width="4"/>
+<path d="M445 500V382Q445 330 487.5 330Q530 330 530 382V500z" fill="url(#hearth)" stroke="#4b2a22" stroke-width="5"/>
+<rect x="452" y="476" width="70" height="15" rx="7" fill="#5b3a24" stroke="#35200f" stroke-width="2"/>
+<rect x="458" y="463" width="58" height="13" rx="6" fill="#6d4a2e" stroke="#35200f" stroke-width="2"/>
+<ellipse cx="487" cy="494" rx="36" ry="5" fill="#2b2326"/>
+<rect x="403" y="205" width="169" height="24" rx="4" fill="#d8c3a0" stroke="#a58d68" stroke-width="3"/>
+<rect x="398" y="496" width="179" height="16" rx="3" fill="#5c4a4a" stroke="#3a2d2d" stroke-width="2"/>
+<!-- ковёр -->
+<ellipse cx="300" cy="725" rx="265" ry="52" fill="#2a6a50"/>
+<ellipse cx="300" cy="725" rx="242" ry="42" fill="none" stroke="#3e9b5f" stroke-width="6"/>
+<ellipse cx="300" cy="725" rx="222" ry="34" fill="none" stroke="#f5b83d" stroke-width="2.5" stroke-dasharray="3 9"/>
+<!-- диван -->
+<rect x="30" y="592" width="10" height="14" fill="#3a2a22"/><rect x="196" y="592" width="10" height="14" fill="#3a2a22"/>
+<rect x="18" y="430" width="200" height="120" rx="30" fill="#7a3a3f" stroke="#4f2228" stroke-width="3"/>
+<rect x="10" y="520" width="216" height="72" rx="24" fill="#8d4650" stroke="#4f2228" stroke-width="3"/>
+<rect x="44" y="496" width="78" height="52" rx="16" fill="#a05762" stroke="#4f2228" stroke-width="3"/>
+<rect x="128" y="496" width="66" height="52" rx="16" fill="#a05762" stroke="#4f2228" stroke-width="3"/>
+<rect x="6" y="468" width="34" height="128" rx="17" fill="#7a3a3f" stroke="#4f2228" stroke-width="3"/>
+<rect x="196" y="468" width="34" height="128" rx="17" fill="#7a3a3f" stroke="#4f2228" stroke-width="3"/>
+<!-- столик -->
+<ellipse cx="95" cy="704" rx="72" ry="8" fill="#000" opacity=".22"/>
+<rect x="44" y="650" width="9" height="52" fill="#8a6240" stroke="#5a3f27" stroke-width="2"/><rect x="137" y="650" width="9" height="52" fill="#8a6240" stroke="#5a3f27" stroke-width="2"/>
+<rect x="28" y="636" width="134" height="15" rx="7" fill="#b98a5a" stroke="#7a5434" stroke-width="3"/>
+</g></svg>

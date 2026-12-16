@@ -15,6 +15,9 @@ export const RPC = {
   getSnapshot: 'get_snapshot',
   claimDaily: 'claim_daily',
   createOrder: 'create_order',
+  nextLevel: 'next_level',
+  startLevel: 'start_level',
+  completeLevel: 'complete_level',
 } as const;
 
 export type RpcName = (typeof RPC)[keyof typeof RPC];
@@ -109,4 +112,62 @@ export function errorText(e: unknown): string {
   if (e instanceof SupabaseError) return e.message;
   if (e instanceof Error) return e.message;
   return 'Неизвестная ошибка';
+}
+
+/* --- Экономика уровня: типы и вызовы серверных функций (0005_level_economy.sql).
+ *  Награды определяет только сервер: клиент присылает сводку, ничего не считает. */
+
+export interface LevelParams {
+  levelId: string;
+  number: number;
+  title: string;
+  targetScore: number;
+  moveLimit: number | null;
+  timeLimitSec: number | null;
+  energyCost: number;
+}
+
+export interface StartLevelResult {
+  levelRunId: string;
+  seed: number;
+  levelId: string;
+  energyCurrent: number;
+  energyMax: number;
+  nextPointAt: number | null;
+}
+
+export interface CompleteLevelResult {
+  completed: boolean;
+  coinsEarned: number;
+  decorationGranted: string | null;
+  pointCompleted: boolean;
+  pointUnlocked: string | null;
+  levelRunId: string;
+}
+
+/** Параметры следующего непройденного уровня точки (сервер ведёт цепочку сам). */
+export function nextLevel(token: string, pointCode: string): Promise<LevelParams> {
+  return rpc<LevelParams>(RPC.nextLevel, { p_token: token, p_point_code: pointCode });
+}
+
+/** Запуск уровня: сервер списывает энергию и выдаёт seed для game-core. */
+export function startLevel(token: string, levelId: string): Promise<StartLevelResult> {
+  return rpc<StartLevelResult>(RPC.startLevel, { p_token: token, p_level_id: levelId });
+}
+
+/** Завершение уровня: сводка от клиента, награду начисляет сервер. */
+export function completeLevel(
+  token: string,
+  levelRunId: string,
+  score: number,
+  actions: unknown[],
+  completed: boolean,
+): Promise<CompleteLevelResult> {
+  return rpc<CompleteLevelResult>(RPC.completeLevel, {
+    p_token: token,
+    p_level_run_id: levelRunId,
+    p_score: score,
+    p_actions: actions,
+    p_completed: completed,
+  });
 }

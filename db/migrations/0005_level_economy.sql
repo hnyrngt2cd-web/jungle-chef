@@ -39,8 +39,27 @@ begin
     raise exception 'ТОЧКА: не найдена или отключена' using errcode = 'P0002';
   end if;
 
-  -- Списание энергии (серверная функция с блокировкой строки игрока)
-  v_energy := public.spend_energy(v_player, v_point.energy_cost, 'level_start:' || p_level_id::text);
+  perform 1 from public.players where id = v_player for update;
+  if v_point.unlock_after_point is not null and not exists (
+    select 1 from public.game_points g join public.player_point_progress pp on pp.point_id = g.id
+    where g.code = v_point.unlock_after_point and pp.player_id = v_player
+      and pp.levels_done >= v_point.unlock_after_levels
+  ) then raise exception 'ТОЧКА: ещё не открыта'; end if;
+  if (public.next_level(p_token, v_point.code)->>'levelId')::uuid <> p_level_id then
+    raise exception 'УРОВЕНЬ: нарушен порядок прохождения';
+  end if;
+  select * into v_run from public.level_runs where player_id = v_player
+    and level_id = p_level_id and status = 'started'
+    order by created_at desc limit 1;
+  if found then
+    v_energy := public.recalc_energy(v_player);
+    v_seed := v_run.seed;
+  else
+    if v_point.energy_cost = 0 then
+      v_energy := public.recalc_energy(v_player);
+    else
+      v_energy := public.spend_energy(v_player, v_point.energy_cost, 'level_start:' || p_level_id::text);
+    end if;
 
   -- Детерминированный seed для уровня (основа для game-core)
   v_seed := (extract(epoch from now()) * 1000)::bigint + (random() * 999999)::bigint;
@@ -48,6 +67,7 @@ begin
   insert into public.level_runs (player_id, level_id, seed, status, energy_spent)
   values (v_player, p_level_id, v_seed, 'started', v_point.energy_cost)
   returning * into v_run;
+  end if;
 
   return jsonb_build_object(
     'levelRunId', v_run.id,
@@ -89,6 +109,7 @@ declare
 begin
   v_player := public.session_auth(p_token);
 
+  perform 1 from public.players where id = v_player for update;
   select * into v_run from public.level_runs
   where id = p_level_run_id and player_id = v_player
   for update;
@@ -103,6 +124,14 @@ begin
   select * into v_level from public.levels where id = v_run.level_id;
   select * into v_point from public.game_points where id = v_level.point_id;
 
+  if p_score is null or p_score < 0 or jsonb_typeof(p_actions) is distinct from 'array' then
+    raise exception 'ПРОХОЖДЕНИЕ: некорректный результат';
+  end if;
+  p_completed := coalesce(p_completed and v_level.is_active and v_point.is_active
+    and p_score >= v_level.target_score
+    and (coalesce(v_level.move_limit, 0) <= 0 or jsonb_array_length(p_actions) <= v_level.move_limit)
+    and (coalesce(v_level.time_limit_sec, 0) <= 0 or now() <= v_run.created_at + make_interval(secs => v_level.time_limit_sec)), false);
+
   -- Закрываем пробег
   update public.level_runs
   set status = case when p_completed then 'completed' else 'failed' end,
@@ -114,9 +143,9 @@ begin
 
   if p_completed then
     -- Награда выдаётся один раз за уровень: повторные прохождения — только статистика
-    select completed_at is not null into v_already_completed
-    from public.player_level_progress
-    where player_id = v_player and level_id = v_level.id;
+    select exists (select 1 from public.player_level_progress
+      where player_id = v_player and level_id = v_level.id and completed_at is not null)
+    into v_already_completed;
 
     if v_already_completed then
       update public.player_level_progress
@@ -152,7 +181,8 @@ begin
     -- Награды: монеты и украшение комнаты — только на сервере, один раз
     if not v_already_completed then
       if v_level.reward_coins > 0 then
-        v_coins_earned := public.credit_coins(
+        v_coins_earned := v_level.reward_coins;
+        perform public.credit_coins(
           v_player, v_level.reward_coins,
           'level_complete:' || v_level.id::text, v_run.id
         );
@@ -169,14 +199,16 @@ begin
     select count(*) into v_total_levels
     from public.levels l where l.point_id = v_point.id and l.is_active;
 
-    if v_total_levels > 0 and v_levels_done >= v_total_levels then
-      v_point_completed := true;
+    select levels_done into v_levels_done from public.player_point_progress
+      where player_id = v_player and point_id = v_point.id;
+    v_point_completed := coalesce(v_total_levels > 0 and v_levels_done >= v_total_levels, false);
+    if not v_already_completed then
 
       -- Следующая точка открыта, когда её unlock_after_levels набраны на предыдущей
       select g.code into v_point_unlocked
       from public.game_points g
       where g.unlock_after_point = v_point.code and g.is_active
-        and g.unlock_after_levels <= (v_levels_done - v_total_levels)
+        and greatest(1, g.unlock_after_levels) = v_levels_done
       order by g.position limit 1;
     end if;
   end if;
@@ -216,7 +248,7 @@ begin
   where p.code = p_point_code and l.is_active and p.is_active
     and not exists (
       select 1 from public.player_level_progress plp
-      where plp.player_id = v_player and plp.level_id = l.id
+      where plp.player_id = v_player and plp.level_id = l.id and plp.completed_at is not null
     )
   order by l.number
   limit 1;
